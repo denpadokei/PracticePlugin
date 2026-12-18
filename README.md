@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/denpadokei/PracticePlugin/actions/workflows/build.yml/badge.svg)](https://github.com/denpadokei/PracticePlugin/actions/workflows/build.yml)
 
-A Beat Saber mod that changes playback speed, note jump speed (NJS) and spawn offset in Practice Mode, and adds seeking and section looping to a song. Upstream is [xyonico/PracticePlugin](https://github.com/xyonico/PracticePlugin); this fork is currently maintained for Beat Saber 1.44.1.
+A Beat Saber mod that changes playback speed, note jump speed (NJS) and spawn offset in Practice Mode, and adds seeking and section looping to a song. Upstream is [xyonico/PracticePlugin](https://github.com/xyonico/PracticePlugin); this fork is currently maintained for Beat Saber 1.47.0.
 
 ![Preview](https://i.imgur.com/vdpHLbR.png)
 
@@ -22,14 +22,14 @@ A Beat Saber mod that changes playback speed, note jump speed (NJS) and spawn of
 
 | Item | Details |
 | --- | --- |
-| Beat Saber | 1.44.1 |
-| Dependencies | BSIPA 4.3.7 or later / SiraUtil 3.3.1 or later / BeatSaberMarkupLanguage 1.14.1 or later / SongCore 3.16.0 or later |
+| Beat Saber | 1.47.0 |
+| Dependencies | BSIPA 4.3.8 or later / SiraUtil 3.5.1 or later / BeatSaberMarkupLanguage 1.14.3 or later / SongCore 3.17.0 or later |
 
 ## Installation
 
-1. Set Beat Saber to 1.44.1 (a version manager such as BSManager is recommended)
+1. Set Beat Saber to 1.47.0 (a version manager such as BSManager is recommended)
 2. Install BSIPA and the dependencies listed above
-3. Download `PracticePlugin-9.1.1-bs1.44.1.zip` from [Releases](https://github.com/denpadokei/PracticePlugin/releases) and copy its `Plugins` folder over the game folder
+3. Download `PracticePlugin-10.0.0-bs1.47.0.zip` from [Releases](https://github.com/denpadokei/PracticePlugin/releases) and copy its `Plugins` folder over the game folder
 
 ## Usage
 
@@ -82,7 +82,7 @@ dotnet build .\PracticePlugin\PracticePlugin.csproj -c Release
 
 Set `BeatSaberDir` to your Beat Saber install to resolve the game reference assemblies.
 
-The GitHub Actions workflow `build.yml` builds on every push and, when pushing to `master` (or `main`), creates a `PracticePlugin-X.X.X-bs1.44.1` release if that version does not exist yet.
+The GitHub Actions workflow `build.yml` builds on every push and, when pushing to `master` (or `main`), creates a `PracticePlugin-X.X.X-bs1.47.0` release if that version does not exist yet.
 
 ## Credits
 

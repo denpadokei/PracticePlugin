@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -17,7 +17,7 @@
     <TargetFrameworkProfile />
     <!-- Mirrors manifest.json so that the "Set up Beat Saber" CI action can pick up
          the game version and the mod's dependencies. Keep these in sync with manifest.json. -->
-    <GameVersion>1.44.1</GameVersion>
+    <GameVersion>1.47.0</GameVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -149,10 +149,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <DependsOn Include="BSIPA" Version="^4.3.7" />
-    <DependsOn Include="SiraUtil" Version="^3.3.1" />
-    <DependsOn Include="BeatSaberMarkupLanguage" Version="^1.14.1" />
-    <DependsOn Include="SongCore" Version="^3.16.0" />
+    <DependsOn Include="BSIPA" Version="^4.3.8" />
+    <DependsOn Include="SiraUtil" Version="^3.5.1" />
+    <DependsOn Include="BeatSaberMarkupLanguage" Version="^1.14.3" />
+    <DependsOn Include="SongCore" Version="^3.17.0" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Configuration\PluginConfig.cs" />

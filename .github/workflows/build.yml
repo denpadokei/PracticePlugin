@@ -35,6 +35,14 @@ jobs:
         uses: nicoco007/setup-beat-saber@v1
         with:
           project-path: ${{ github.workspace }}\PracticePlugin\PracticePlugin.csproj
+          game-version: "1.47.0"
+          additional-dependencies: |
+            {
+              "BSIPA": "^4.3.8",
+              "SiraUtil": "^3.5.1",
+              "BeatSaberMarkupLanguage": "^1.14.3",
+              "SongCore": "^3.17.0"
+            }
 
       - name: Build Release
         run: dotnet build "${{ github.workspace }}\PracticePlugin\PracticePlugin.csproj" -c Release -p:DisableZipRelease=false
