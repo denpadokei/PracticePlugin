@@ -2,6 +2,12 @@ name: Build
 
 on:
   push:
+    # 全ブランチへの push はビルド検証のみ (従来どおり)
+    branches:
+      - '**'
+    # リリースは X.X.X (manifest の version) タグを手動 push したときだけ
+    tags:
+      - '[0-9]*'
     paths:
       - .github/workflows/build.yml
       - PracticePlugin/**
@@ -60,6 +66,11 @@ jobs:
             exit 1
           }
 
+          # タグ push ではタグ名が manifest の version と一致していることを確認する。
+          if ($env:GITHUB_REF -like 'refs/tags/*' -and $env:GITHUB_REF_NAME -ne $manifest.version) {
+            throw "Tag '$($env:GITHUB_REF_NAME)' does not match the manifest version '$($manifest.version)'. version を上げてからタグを作り直してください。"
+          }
+
           @(
             "version=$($manifest.version)",
             "game-version=$($manifest.gameVersion)",
@@ -78,7 +89,8 @@ jobs:
     name: Release
     runs-on: windows-latest
     needs: build
-    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+    # 手動作成した X.X.X タグを push したときだけ実行する。
+    if: startsWith(github.ref, 'refs/tags/')
 
     permissions:
       contents: write
@@ -88,27 +100,13 @@ jobs:
       GH_TOKEN: ${{ github.token }}
 
     steps:
-      - name: Check for existing release
-        id: check-release
-        shell: pwsh
-        run: |
-          $version = '${{ needs.build.outputs.version }}'
-          gh release view "$version" --json tagName | Out-Null
-          if ($LASTEXITCODE -eq 0) {
-            'skip=true' | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          } else {
-            'skip=false' | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          }
-
       - name: Download mod zip
-        if: steps.check-release.outputs.skip != 'true'
         uses: actions/download-artifact@v7
         with:
           name: ${{ needs.build.outputs.zip-name }}
           path: mod-zip
 
-      - name: Create release
-        if: steps.check-release.outputs.skip != 'true'
+      - name: Attach mod zip to release
         shell: pwsh
         run: |
           $version = '${{ needs.build.outputs.version }}'
@@ -126,8 +124,19 @@ jobs:
             $options += '--prerelease'
           }
 
-          gh release create "$version" "$($zip.FullName)" `
-            --title "PracticePlugin-$version-bs$gameVersion" `
-            --target ${{ github.sha }} `
-            --generate-notes `
-            $options
+          # 既にリリースがあれば成果物を差し替え、無ければ作成して添付する。
+          gh release view "$version" --json tagName | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload "$version" "$($zip.FullName)" --clobber
+          } else {
+            gh release create "$version" "$($zip.FullName)" `
+              --title "PracticePlugin-$version-bs$gameVersion" `
+              --target ${{ github.sha }} `
+              --generate-notes `
+              $options
+          }
+
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "Failed to attach $($zip.Name) to release $version"
+            exit 1
+          }
