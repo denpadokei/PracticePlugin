@@ -29,7 +29,7 @@ A Beat Saber mod that changes playback speed, note jump speed (NJS) and spawn of
 
 1. Set Beat Saber to 1.47.0 (a version manager such as BSManager is recommended)
 2. Install BSIPA and the dependencies listed above
-3. Download `PracticePlugin-10.0.0-bs1.47.0.zip` from [Releases](https://github.com/denpadokei/PracticePlugin/releases) and copy its `Plugins` folder over the game folder
+3. Download `PracticePlugin-10.0.1-bs1.47.0.zip` from [Releases](https://github.com/denpadokei/PracticePlugin/releases) and copy its `Plugins` folder over the game folder
 
 ## Usage
 
