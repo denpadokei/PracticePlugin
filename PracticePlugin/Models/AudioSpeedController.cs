@@ -32,9 +32,7 @@ namespace PracticePlugin.Models
             this._practiceUI.PropertyChanged += this.PracticeUI_PropertyChanged;
             this._songTimeInfoEntity.LastLevelID = this._gameplayCoreSceneSetupData.beatmapLevel.levelID;
             if (this._songTimeInfoEntity.PracticeMode) {
-                this._timeScale = !this.IsEqualToOne(this._gameplayCoreSceneSetupData.practiceSettings.songSpeedMul)
-                    ? this._gameplayCoreSceneSetupData.practiceSettings.songSpeedMul
-                    : this._gameplayCoreSceneSetupData.gameplayModifiers.songSpeedMul;
+                this._timeScale = this._gameplayCoreSceneSetupData.practiceSettings.songSpeedMul;
             }
             this.ChangeMusicPitch(this.TimeScale);
         }
